@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="%CSP%">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04051A">
+<title>It fits in your pocket · by kiki</title>
+<meta name="description" content="Fly through a handheld phone into an ASCII terminal. An unofficial Hermes Agent fan piece by kiki.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="It fits in your pocket">
+<meta property="og:description" content="Fly through a handheld phone into an ASCII terminal. Unofficial fan piece by kiki.">
+<meta property="og:url" content="https://bybardia.github.io/hermes-interactive-3d-phone/">
+<meta property="og:image" content="https://bybardia.github.io/hermes-interactive-3d-phone/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--m:clamp(22px,3.3vw,58px);--ink:#21190f;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#04051A;overflow:hidden;user-select:none;color:var(--ink);font-family:var(--mono);overscroll-behavior:none;touch-action:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+header,button,#rail,form{position:fixed;z-index:1}
+header:before{content:"";position:absolute;z-index:-1;inset:-90px -85px;background:radial-gradient(ellipse,#fff3dca6,transparent 72%)}
+.dark header:before{background:radial-gradient(ellipse,#04051a99,transparent 72%)}
+header{left:var(--m);top:calc(var(--m)*.82 + env(safe-area-inset-top));pointer-events:none}
+h1{font:normal clamp(25px,2.55vw,44px)/1.07 "Times New Roman",serif;letter-spacing:-.046em;margin:0 0 9px}
+h1 i{font-weight:400}
+#credits{font:normal clamp(11px,.96vw,14px)/1.3 var(--mono);letter-spacing:-.04em;display:flex;align-items:center;gap:11px}
+#credits span{width:3px;height:3px;background:currentColor;border-radius:50%}
+.ascii h1{font:normal clamp(15px,1.55vw,28px)/1.15 var(--mono);letter-spacing:-.045em}
+.ascii #credits span{border-radius:0;background:transparent;width:auto;height:auto}
+.ascii #credits span:after{content:"//";opacity:.65}
+.dark{--ink:#fff}
+.dark header,.dark #rail{text-shadow:0 1px 9px #04051aaa}
+#play{bottom:calc(var(--m)*.85 + env(safe-area-inset-bottom));left:var(--m);border:1px solid #ffffffac;border-radius:50px;background:rgba(255,253,245,.86);color:#1a1915;display:flex;align-items:center;gap:10px;padding:0 18px;height:44px;box-shadow:0 2px 12px #49250414;cursor:pointer;font:500 14px Arial,sans-serif;backdrop-filter:blur(12px)}
+#play span{font:12px var(--mono);border-left:1px solid #21190f40;padding-left:10px;opacity:.75}
+#play:hover{background:#fff;transform:scale(1.035)}
+#play:active{transform:scale(.97)}
+#rail{right:max(5px,calc(var(--m) - 13px));top:50%;transform:translateY(-50%);display:grid;justify-items:center;gap:17px;width:52px;font:12px var(--mono);font-variant-numeric:tabular-nums}
+#slider{position:relative;filter:drop-shadow(0 1px 2px #fff5);width:100%;height:clamp(124px,33vh,410px);cursor:ns-resize;touch-action:none;outline-offset:3px}
+#scale{position:absolute;left:50%;inset-block:0;width:1px;background:currentColor;opacity:.8;box-shadow:0 0 2px #fff4}
+#scale b{position:absolute;box-shadow:0 1px 3px #fff9;right:4px;height:1px;background:currentColor;opacity:.8}
+.dark #slider{filter:drop-shadow(0 1px 3px #04051a)}#thumb{width:17px;height:17px;border-radius:50%;position:absolute;left:50%;bottom:0%;transform:translate(-50%,50%);background:#fff;border:1px solid #0002;box-shadow:0 1px 7px #130c0466}
+#thumb:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#201f1c}
+#rail small,output{font-weight:600;text-shadow:0 0 5px #fff7df,0 0 12px white}
+.dark #rail small,.dark output{text-shadow:0 1px 5px #04051a,0 0 7px #04051a}
+#rail small{font:600 11px var(--mono);letter-spacing:.08em}
+.clean #play,.clean #rail,.playing #play,.playing #rail{display:none}
+.clean,.playing,.playing *{cursor:none!important}
+form{top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;display:none;color:white;align-items:center;font:clamp(16px,2.1vw,36px)/1.3 var(--mono);letter-spacing:-.035em;white-space:pre;text-shadow:0 0 14px #647fffaa,0 0 4px #04051a}
+form:after{content:"";height:1.02em;width:.55em;background:white;margin-left:4px;opacity:var(--blink,1)}
+form.sent:after{display:none}
+input{font-size:16px;opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:text}
+#flight{position:fixed;left:50%;top:50%;white-space:pre;color:white;font:22px var(--mono);pointer-events:none;text-shadow:0 0 15px #7083ff}
+#flight,form{top:var(--entry,50%)}
+#alert{display:none;position:absolute;inset:40% 10%;text-align:center;color:white}
+@media(max-width:600px){#rail{right:2px;font-size:10px}#rail small{font-size:9px}#play{height:40px;font-size:13px;padding:0 15px}h1{margin-bottom:6px}}
+@media(max-height:450px){:root{--m:18px}#play{height:35px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<canvas aria-label="Fly through a handheld phone into the Hermes terminal"></canvas>
+<header><h1>It fits in your <i>pocket</i></h1><div id="credits">by kiki<span></span>unofficial fan piece</div></header>
+<div id="rail"><small id="scene">DAY</small><div id="slider" role="slider" tabindex="0" aria-label="Camera depth" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="scale"></div><div id="thumb"></div></div><output>0.00</output></div>
+<button id="play" type="button" aria-label="Play 14-second take"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 2Q1 .6 2.2 1.3L11 6.2Q12.3 7 11 7.8L2.2 12.7Q1 13.4 1 12Z"/></svg>Play<span>14s</span></button>
+<form autocomplete="off"><span id="prompt" aria-live="polite"></span><input maxlength="40" enterkeyhint="send" aria-label="Say something to Hermes. Local only, up to 40 characters." autocomplete="off" spellcheck="false"></form>
+<div id="flight"></div>
+<div id="alert" role="alert">This piece needs WebGL 2. Please enable hardware acceleration in your browser.</div>
+<script>/*CODE*/</script>
+</body></html>
